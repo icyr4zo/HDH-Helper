@@ -1,0 +1,737 @@
+[
+  {
+    "id": "HDH-001",
+    "section": "1 điểm",
+    "topic": "Hệ điều hành & giao diện",
+    "question": "HĐH cung cấp giao diện lập trình chủ yếu thông qua cơ chế nào?",
+    "options": [
+      "Giao diện đồ họa GUI",
+      "Lời gọi hệ thống (system call)",
+      "Trình điều khiển thiết bị בלבד",
+      "Bảng phân vùng đĩa"
+    ],
+    "answer": 1,
+    "explanation": "System call là lệnh/cơ chế đặc biệt để chương trình yêu cầu HĐH thực hiện dịch vụ. Các hàm thư viện hệ thống thường cung cấp cách gọi thuận tiện tới system call tương ứng; GUI là giao diện người dùng, không phải giao diện lập trình được hỏi.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-002",
+    "section": "1 điểm",
+    "topic": "Xử lý theo mẻ",
+    "question": "Trong hệ thống xử lý theo mẻ, thành phần nào thường trực trong bộ nhớ và tự nạp công việc kế tiếp khi công việc hiện tại kết thúc?",
+    "options": [
+      "Bộ lập lịch Round Robin",
+      "Monitor (chương trình giám sát)",
+      "Bảng trang",
+      "Trình biên dịch"
+    ],
+    "answer": 1,
+    "explanation": "Monitor nằm thường trực trong bộ nhớ. Khi một chương trình trong mẻ kết thúc, monitor tự nạp chương trình tiếp theo và cho chạy. Theo tài liệu, monitor chính là dạng đơn giản nhất của hệ điều hành.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-003",
+    "section": "1 điểm",
+    "topic": "Đa chương trình",
+    "question": "Mục tiêu chính của đa chương trình là gì?",
+    "options": [
+      "Tăng dung lượng ổ đĩa",
+      "Giảm thời gian CPU nhàn rỗi khi một chương trình chờ vào/ra",
+      "Loại bỏ hoàn toàn ngắt",
+      "Cho mỗi chương trình một CPU riêng"
+    ],
+    "answer": 1,
+    "explanation": "Nhiều chương trình được nạp đồng thời. Khi một chương trình dừng để chờ I/O, HĐH chuyển CPU cho chương trình khác, nhờ đó giảm thời gian CPU không làm việc và tăng hiệu suất.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-004",
+    "section": "1 điểm",
+    "topic": "Đa chương trình",
+    "question": "Theo tài liệu, phần cứng cần hỗ trợ gì để đa chương trình hoạt động hiệu quả?",
+    "options": [
+      "Chỉ cần màn hình cảm ứng",
+      "Ngắt vào/ra và DMA",
+      "Chỉ cần bộ nhớ ngoài",
+      "Không cần hỗ trợ phần cứng"
+    ],
+    "answer": 1,
+    "explanation": "Ngắt cho phép CPU nhận biết sự kiện I/O; DMA (Direct Memory Access) hỗ trợ truyền dữ liệu mà không buộc CPU trực tiếp điều khiển từng thao tác. Thiếu các hỗ trợ này, CPU phải trực tiếp tham gia điều khiển I/O.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-005",
+    "section": "1 điểm",
+    "topic": "Tiến trình",
+    "question": "Phát biểu nào phân biệt đúng chương trình và tiến trình?",
+    "options": [
+      "Chương trình là thực thể động, tiến trình là tĩnh",
+      "Chương trình là thực thể tĩnh, tiến trình là chương trình đang thực hiện",
+      "Hai khái niệm hoàn toàn giống nhau",
+      "Tiến trình không được cấp tài nguyên"
+    ],
+    "answer": 1,
+    "explanation": "Chương trình là thực thể tĩnh (tập lệnh/mã). Tiến trình là chương trình trong quá trình thực hiện, là thực thể động và được cấp tài nguyên để chứa, thực hiện lệnh.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-006",
+    "section": "1 điểm",
+    "topic": "Quản lý tiến trình",
+    "question": "Đâu KHÔNG phải thao tác quản lý tiến trình được liệt kê trong tài liệu?",
+    "options": [
+      "Tạo mới tiến trình",
+      "Kết thúc tiến trình",
+      "Điều độ tiến trình",
+      "Định dạng phân vùng đĩa"
+    ],
+    "answer": 3,
+    "explanation": "Tài liệu liệt kê các thao tác: tạo mới, kết thúc, chuyển đổi giữa các tiến trình và điều độ tiến trình. Định dạng phân vùng đĩa thuộc quản lý lưu trữ, không nằm trong nhóm thao tác này.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-007",
+    "section": "1 điểm",
+    "topic": "Luồng (thread)",
+    "question": "Ưu điểm nổi bật của luồng mức người dùng là gì?",
+    "options": [
+      "Chuyển luồng không cần chuyển sang chế độ nhân nên tiết kiệm thời gian",
+      "Luôn tận dụng được nhiều CPU",
+      "HĐH trực tiếp điều độ từng luồng người dùng",
+      "Không cần thư viện quản lý luồng"
+    ],
+    "answer": 0,
+    "explanation": "Luồng mức người dùng do ứng dụng tạo và quản lý. Việc chuyển đổi có thể thực hiện mà không chuyển sang chế độ nhân nên nhanh. Tuy nhiên, theo tài liệu, mô hình này không tận dụng tốt kiến trúc nhiều CPU.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-008",
+    "section": "1 điểm",
+    "topic": "Luồng (thread)",
+    "question": "Nhược điểm được nêu đối với luồng mức nhân là gì?",
+    "options": [
+      "Không thể thực hiện đồng thời",
+      "Tạo và chuyển luồng chậm hơn do phải thực hiện ở chế độ nhân",
+      "Không được HĐH quản lý",
+      "Không thể dùng lời gọi hệ thống"
+    ],
+    "answer": 1,
+    "explanation": "Luồng mức nhân do HĐH tạo và quản lý. Khả năng đáp ứng và thực hiện đồng thời tốt hơn, nhưng tạo/chuyển luồng phải qua chế độ nhân nên có chi phí thời gian lớn hơn luồng mức người dùng.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-009",
+    "section": "1 điểm",
+    "topic": "Điều độ CPU",
+    "question": "Trong Round Robin, khi hết lượng tử thời gian mà tiến trình chưa hoàn thành thì điều gì xảy ra?",
+    "options": [
+      "Tiến trình bị kết thúc",
+      "Tiến trình bị đưa về cuối hàng đợi sẵn sàng",
+      "Tiến trình được chạy độc quyền",
+      "HĐH bỏ qua tiến trình"
+    ],
+    "answer": 1,
+    "explanation": "Hết quantum, ngắt đồng hồ xảy ra; HĐH dừng tiến trình đang chạy, đưa nó về cuối hàng đợi sẵn sàng và cấp CPU cho tiến trình ở đầu hàng đợi. Cách này cải thiện thời gian đáp ứng cho hệ tương tác.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-010",
+    "section": "1 điểm",
+    "topic": "Điều độ CPU",
+    "question": "FCFS cấp CPU theo nguyên tắc nào?",
+    "options": [
+      "Tiến trình có thời gian chạy ngắn nhất trước",
+      "Tiến trình đến trước được phục vụ trước",
+      "Tiến trình ưu tiên thấp trước",
+      "Tiến trình có nhiều I/O nhất trước"
+    ],
+    "answer": 1,
+    "explanation": "FCFS dùng hàng đợi FIFO: tiến trình đến trước được cấp CPU trước; tiến trình mới được xếp cuối. Đây là thuật toán đơn giản nhưng có thể làm thời gian chờ trung bình lớn.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-011",
+    "section": "1 điểm",
+    "topic": "Bế tắc",
+    "question": "Điều kiện nào sau đây KHÔNG thuộc bốn điều kiện cần đồng thời để xảy ra bế tắc?",
+    "options": [
+      "Loại trừ tương hỗ",
+      "Giữ và chờ",
+      "Chờ đợi vòng tròn",
+      "Ưu tiên cao nhất"
+    ],
+    "answer": 3,
+    "explanation": "Bốn điều kiện trong tài liệu là: loại trừ tương hỗ, giữ và chờ, không phân phối lại (no preemption), và chờ đợi vòng tròn. Nếu phá được ít nhất một điều kiện thì có thể ngăn ngừa bế tắc.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-012",
+    "section": "1 điểm",
+    "topic": "Quản lý bộ nhớ",
+    "question": "Địa chỉ logic được chuyển thành địa chỉ vật lý nhờ thành phần nào?",
+    "options": [
+      "MMU",
+      "PCB",
+      "FAT",
+      "DMA"
+    ],
+    "answer": 0,
+    "explanation": "CPU sinh địa chỉ logic trong tiến trình. MMU (Memory Mapping Unit) thực hiện ánh xạ địa chỉ logic sang địa chỉ vật lý để truy cập đúng vị trí thật trong bộ nhớ.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-013",
+    "section": "1 điểm",
+    "topic": "Quản lý bộ nhớ",
+    "question": "Phân chương cố định bộ nhớ với các chương có kích thước bằng nhau có nhược điểm điển hình nào?",
+    "options": [
+      "Không thể nạp nhiều tiến trình",
+      "Phân mảnh trong và không cấp được chương trình lớn hơn một chương",
+      "Phân mảnh ngoài בלבד",
+      "Không cần quản lý bộ nhớ"
+    ],
+    "answer": 1,
+    "explanation": "Mỗi chương chứa đúng một tiến trình. Nếu tiến trình nhỏ hơn chương được cấp, phần dư bị lãng phí (phân mảnh trong); nếu tiến trình lớn hơn chương thì không thể nạp vào chương đó.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-014",
+    "section": "1 điểm",
+    "topic": "Quản lý bộ nhớ",
+    "question": "Địa chỉ logic trong phân đoạn có dạng nào?",
+    "options": [
+      "(khung, độ dịch)",
+      "(số đoạn, độ dịch)",
+      "(số trang, số khung)",
+      "(cơ sở, giới hạn)"
+    ],
+    "answer": 1,
+    "explanation": "Địa chỉ logic phân đoạn là (s, o): s là số thứ tự đoạn, o là độ dịch trong đoạn. Dùng s tra bảng đoạn, kiểm tra o với giới hạn; nếu hợp lệ thì địa chỉ vật lý bằng cơ sở + o.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-015",
+    "section": "1 điểm",
+    "topic": "Hệ thống file",
+    "question": "Theo tài liệu, trong UNIX, DOS và Windows, file thường được HĐH nhìn nhận như thế nào?",
+    "options": [
+      "Luôn là tập hợp bản ghi có cấu trúc cố định",
+      "Là tập hợp các byte; ứng dụng tự quản lý cấu trúc riêng",
+      "Chỉ chứa văn bản",
+      "Luôn có cấu trúc cây"
+    ],
+    "answer": 1,
+    "explanation": "Tài liệu nêu đa số HĐH không quản lý cấu trúc logic bên trong file; trong UNIX, DOS, Windows, file được xem như tập hợp byte. Ứng dụng tự định nghĩa cách diễn giải dữ liệu.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-016",
+    "section": "2 điểm",
+    "topic": "Cấu trúc HĐH",
+    "question": "Điểm cốt lõi của cấu trúc nguyên khối (monolithic) là gì?",
+    "options": [
+      "Chỉ giữ các dịch vụ tối thiểu trong nhân",
+      "Toàn bộ chương trình và dữ liệu HĐH nằm trong một không gian nhớ chung",
+      "Mỗi chức năng nằm ở một máy tính khác nhau",
+      "Mọi chức năng được chia thành các lớp độc lập"
+    ],
+    "answer": 1,
+    "explanation": "Cấu trúc nguyên khối gom phần lớn chương trình và dữ liệu HĐH vào một không gian nhớ, HĐH gồm tập thủ tục/chương trình con. Ưu điểm là nhanh do không phải chuyển giữa các không gian nhớ; nhược điểm là kém an toàn, khó sửa và khó xác định lỗi.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-017",
+    "section": "2 điểm",
+    "topic": "Cấu trúc HĐH",
+    "question": "Đặc trưng của kiến trúc vi nhân (microkernel) theo tài liệu là gì?",
+    "options": [
+      "Nhân chứa tất cả dịch vụ và driver",
+      "Nhân nhỏ giữ chức năng quan trọng, phần còn lại đặt ở module riêng",
+      "Không có cơ chế liên lạc giữa các thành phần",
+      "Luôn nhanh hơn nguyên khối"
+    ],
+    "answer": 1,
+    "explanation": "Vi nhân chỉ giữ chức năng quan trọng nhất trong kernel; chức năng khác được đưa vào module riêng ở chế độ nhân hoặc người dùng. Cách này mềm dẻo và an toàn hơn, đổi lại tốc độ có thể chậm hơn nguyên khối.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-018",
+    "section": "2 điểm",
+    "topic": "Trạng thái tiến trình",
+    "question": "Một tiến trình đang chờ hoàn thành thao tác vào/ra thuộc trạng thái nào?",
+    "options": [
+      "Ready",
+      "Running",
+      "Waiting/Blocked",
+      "Terminated"
+    ],
+    "answer": 2,
+    "explanation": "Waiting/Blocked là trạng thái tiến trình chờ một sự kiện, chẳng hạn thao tác I/O. Khi I/O hoàn tất hoặc sự kiện xảy ra, tiến trình chuyển về Ready, chứ không tự động chuyển thẳng sang Running.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-019",
+    "section": "2 điểm",
+    "topic": "Điều độ CPU",
+    "question": "Điều độ có phân phối lại (preemptive) khác điều độ không phân phối lại ở điểm nào?",
+    "options": [
+      "Có thể thu hồi CPU bằng ngắt; không phân phối lại thì tiến trình giữ CPU đến khi kết thúc hoặc chờ I/O",
+      "Không phân phối lại luôn dùng nhiều CPU hơn",
+      "Có phân phối lại không cần ngắt",
+      "Hai loại không có khác biệt"
+    ],
+    "answer": 0,
+    "explanation": "Preemptive cho phép HĐH dùng ngắt để thu hồi CPU từ tiến trình đang chạy, hỗ trợ chia sẻ thời gian nhưng quản lý phức tạp hơn. Nonpreemptive để tiến trình giữ CPU đến khi kết thúc hoặc chuyển sang chờ I/O.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-020",
+    "section": "2 điểm",
+    "topic": "Bế tắc",
+    "question": "Biện pháp nào phá điều kiện chờ đợi vòng tròn?",
+    "options": [
+      "Cho mọi tiến trình giữ tài nguyên vô hạn",
+      "Đánh thứ tự các loại tài nguyên và chỉ cho xin theo thứ tự tăng dần",
+      "Tăng số lượng tiến trình",
+      "Tắt cơ chế ngắt"
+    ],
+    "answer": 1,
+    "explanation": "Khi tài nguyên được đánh thứ tự, tiến trình chỉ được xin tài nguyên có thứ tự lớn hơn tài nguyên đã xin. Vì yêu cầu chỉ đi theo một chiều thứ tự nên không tạo được vòng chờ khép kín.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-021",
+    "section": "2 điểm",
+    "topic": "Đồng bộ hóa",
+    "question": "Lệnh Test_and_Set hỗ trợ loại trừ tương hỗ nhờ đặc điểm nào?",
+    "options": [
+      "Thực hiện kiểm tra và thay đổi ô nhớ trong một thao tác nguyên tử",
+      "Tự động cấp phát thêm bộ nhớ",
+      "Chuyển tiến trình sang trạng thái chờ I/O",
+      "Ghi dữ liệu trực tiếp ra đĩa"
+    ],
+    "answer": 0,
+    "explanation": "Test_and_Set đọc giá trị cũ rồi đặt biến khóa thành true trong một lệnh nguyên tử, không bị xen ngang. Tiến trình lặp khi khóa đang bận, vào đoạn nguy hiểm khi lấy được khóa và đặt lock=false khi rời đi. Nhược điểm là chờ đợi tích cực, lãng phí CPU và có thể gây đói.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-022",
+    "section": "2 điểm",
+    "topic": "Bộ nhớ ảo",
+    "question": "TLB giúp tăng tốc truy cập bảng trang bằng cách nào?",
+    "options": [
+      "Lưu một số ánh xạ trang logic sang khung vật lý để giảm lần tra bảng trang trong bộ nhớ",
+      "Lưu toàn bộ file trên đĩa",
+      "Thay thế CPU",
+      "Tăng kích thước trang"
+    ],
+    "answer": 0,
+    "explanation": "TLB là bộ đệm dịch địa chỉ, giữ một số ánh xạ trang logic → khung vật lý thường dùng. Nếu tìm thấy ánh xạ trong TLB, hệ thống tránh được việc truy cập bảng trang trong bộ nhớ chính, do đó giảm thời gian dịch địa chỉ.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-023",
+    "section": "2 điểm",
+    "topic": "Thay trang",
+    "question": "Thuật toán OPT chọn trang nào để thay thế?",
+    "options": [
+      "Trang được nạp sớm nhất",
+      "Trang sẽ không được dùng trong thời gian lâu nhất ở tương lai",
+      "Trang vừa được truy cập",
+      "Trang có số hiệu lớn nhất"
+    ],
+    "answer": 1,
+    "explanation": "OPT thay trang có lần sử dụng tiếp theo xa nhất trong tương lai, nhờ đó đạt số lỗi trang ít nhất về lý thuyết. Tuy nhiên cần biết trước tương lai nên không dùng trực tiếp trong thực tế; thường dùng làm mốc so sánh.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-024",
+    "section": "2 điểm",
+    "topic": "Thay trang",
+    "question": "Trong FIFO, trang nào bị chọn thay thế?",
+    "options": [
+      "Trang ít được dùng nhất",
+      "Trang nằm trong bộ nhớ lâu nhất",
+      "Trang mới nạp gần đây nhất",
+      "Trang có bit P bằng 1"
+    ],
+    "answer": 1,
+    "explanation": "FIFO xếp các trang theo thứ tự nạp vào. Khi cần thay, trang ở đầu hàng đợi (được nạp sớm nhất, nằm lâu nhất) bị đưa ra.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-025",
+    "section": "2 điểm",
+    "topic": "Thrashing",
+    "question": "Dấu hiệu quan trọng để nhận biết tình trạng thrashing là gì?",
+    "options": [
+      "Tần suất thiếu trang tăng mạnh",
+      "CPU luôn chạy ở tốc độ tối đa",
+      "Số file trong thư mục tăng",
+      "Không còn tiến trình ở trạng thái Ready"
+    ],
+    "answer": 0,
+    "explanation": "Thrashing là tình trạng đổi trang liên tục vì thiếu bộ nhớ; thời gian đổi trang có thể lớn hơn thời gian thực hiện tiến trình. Tần suất thiếu trang tăng mạnh là dấu hiệu để phát hiện và điều chỉnh số khung cấp phát hoặc mức đa chương trình.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-026",
+    "section": "2 điểm",
+    "topic": "Hệ thống file",
+    "question": "ACL kiểm soát truy cập file bằng cách nào?",
+    "options": [
+      "Mỗi file có một mật khẩu duy nhất",
+      "Mỗi file lưu danh sách định danh người dùng và quyền tương ứng",
+      "Mã hóa tên file thành địa chỉ",
+      "Chỉ cho phép chủ máy truy cập"
+    ],
+    "answer": 1,
+    "explanation": "ACL (Access Control List) gắn với file/thư mục, chứa định danh người dùng cùng quyền được phép thực hiện. Tài liệu nêu các quyền cơ bản như đọc, ghi/thay đổi, xóa và đổi chủ file.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-027",
+    "section": "2 điểm",
+    "topic": "Hệ thống file",
+    "question": "Ưu điểm chính của cấp phát file bằng các khối liên tiếp là gì?",
+    "options": [
+      "Không cần biết kích thước file",
+      "Truy cập trực tiếp và tuần tự nhanh, ít di chuyển đầu từ",
+      "Không bao giờ phân mảnh ngoài",
+      "Mở rộng file không giới hạn mà không cần di chuyển"
+    ],
+    "answer": 1,
+    "explanation": "Các khối file nằm liên tiếp; bảng cấp phát lưu khối bắt đầu và độ dài. Vì vị trí liên tục nên truy cập trực tiếp/tuần tự nhanh. Đổi lại phải biết trước kích thước, khó tìm vùng trống đủ lớn và có phân mảnh ngoài.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-028",
+    "section": "2 điểm",
+    "topic": "Hệ thống file",
+    "question": "Bảng bit quản lý không gian trống hoạt động theo nguyên tắc nào?",
+    "options": [
+      "Mỗi file có một bit",
+      "Mỗi khối đĩa được biểu diễn bằng một bit trạng thái",
+      "Mỗi thư mục có một bảng FAT riêng",
+      "Mỗi tiến trình có một bitmap"
+    ],
+    "answer": 1,
+    "explanation": "Vector bit dùng một bit cho mỗi khối đĩa để biểu diễn khối trống hay đã cấp phát (quy ước 0/1 tùy hệ thống). Dễ tìm một hoặc nhóm khối trống liên tiếp, nhưng đĩa lớn thì vector có thể chiếm nhiều bộ nhớ.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-029",
+    "section": "2 điểm",
+    "topic": "File & thư mục",
+    "question": "Vì sao thao tác mở file thường hữu ích dù không bắt buộc về mặt thiết kế?",
+    "options": [
+      "Vì xóa file ngay sau khi đọc",
+      "Vì đưa thông tin file vào bộ nhớ, tránh tra thư mục lại mỗi lần đọc/ghi và hỗ trợ quản lý quyền",
+      "Vì tự động nén file",
+      "Vì thay thế hoàn toàn thao tác đóng"
+    ],
+    "answer": 1,
+    "explanation": "Mở file đọc thông tin/thuộc tính vào bộ nhớ. Nhờ vậy các lần đọc/ghi tiếp theo nhanh hơn, đồng thời HĐH có thể theo dõi vị trí hiện thời và quyền truy cập. Đóng file loại thông tin tương ứng khỏi bảng trong bộ nhớ.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-030",
+    "section": "3 điểm",
+    "topic": "Khái niệm HĐH",
+    "question": "Hai chức năng cơ bản được nhấn mạnh trong tài liệu khi phân tích HĐH là gì?",
+    "options": [
+      "Quản lý tài nguyên và quản lý việc thực hiện chương trình",
+      "Biên dịch mã và thiết kế giao diện",
+      "Quản lý mạng và diệt virus",
+      "Nén dữ liệu và sao lưu"
+    ],
+    "answer": 0,
+    "explanation": "HĐH là phần mềm trung gian giữa người dùng và phần cứng. Một chức năng là quản lý tài nguyên (CPU, bộ nhớ, đĩa, thiết bị I/O): tiếp nhận yêu cầu, cấp phát, theo dõi và bảo vệ. Chức năng còn lại là quản lý việc thực hiện chương trình: tạo môi trường để chương trình chạy dưới dạng tiến trình, hỗ trợ máy ảo và dịch vụ hệ thống.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-031",
+    "section": "3 điểm",
+    "topic": "Khởi động hệ điều hành",
+    "question": "Trình tự khởi động HĐH (booting) nào đúng theo tài liệu?",
+    "options": [
+      "HĐH chạy trước BIOS, sau đó mới đọc bootloader",
+      "BIOS kích hoạt chương trình tải ở vị trí xác định; bootloader nạp các thành phần HĐH vào RAM rồi chuyển quyền điều khiển",
+      "CPU tải toàn bộ ứng dụng trước rồi mới nạp HĐH",
+      "Người dùng phải tự chép kernel vào RAM mỗi lần bật máy"
+    ],
+    "answer": 1,
+    "explanation": "HĐH là chương trình đầu tiên cần chạy nên phải có bootloader hỗ trợ tự nạp. Theo tài liệu: bootloader nằm ở vị trí xác định trên bộ nhớ ngoài; BIOS đọc và thực thi nó; bootloader nạp các thành phần cần thiết của HĐH vào bộ nhớ trong; cuối cùng chuyển quyền điều khiển cho HĐH.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-032",
+    "section": "3 điểm",
+    "topic": "Đa luồng",
+    "question": "Trong một tiến trình đa luồng, thành phần nào được các luồng chia sẻ và thành phần nào riêng?",
+    "options": [
+      "Chia sẻ thanh ghi, riêng không gian địa chỉ",
+      "Chia sẻ không gian địa chỉ và tài nguyên; mỗi luồng có thanh ghi và ngăn xếp riêng",
+      "Mỗi luồng có một bản sao toàn bộ tiến trình",
+      "Không chia sẻ bất kỳ tài nguyên nào"
+    ],
+    "answer": 1,
+    "explanation": "Tiến trình là đơn vị sở hữu tài nguyên cơ bản. Các luồng cùng tiến trình chia sẻ không gian nhớ logic (mã và dữ liệu), file mở, thiết bị và tài nguyên khác; từng luồng vẫn cần ngữ cảnh thực thi riêng như thanh ghi và ngăn xếp.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-033",
+    "section": "3 điểm",
+    "topic": "Tiến trình đồng thời",
+    "question": "Race condition xảy ra khi nào?",
+    "options": [
+      "Kết quả phụ thuộc thứ tự các tiến trình đọc/ghi dữ liệu dùng chung",
+      "Hai tiến trình không dùng chung tài nguyên",
+      "CPU chuyển từ user mode sang kernel mode",
+      "Một tiến trình kết thúc bình thường"
+    ],
+    "answer": 0,
+    "explanation": "Khi nhiều tiến trình cùng truy cập/cập nhật dữ liệu chung, kết quả có thể phụ thuộc vào thứ tự xen kẽ thao tác đọc/ghi. Đây là race condition. Tài liệu đề xuất đặt thao tác trên dữ liệu chung vào đoạn nguy hiểm và dùng loại trừ tương hỗ để bảo đảm nhất quán.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-034",
+    "section": "3 điểm",
+    "topic": "Peterson",
+    "question": "Trong giải thuật Peterson cho hai tiến trình, biến flag[i] biểu thị điều gì?",
+    "options": [
+      "Tiến trình i đã kết thúc",
+      "Tiến trình i muốn vào đoạn nguy hiểm",
+      "Tiến trình i đang chờ I/O",
+      "Tiến trình i đang sở hữu CPU"
+    ],
+    "answer": 1,
+    "explanation": "Peterson dùng hai biến chung: flag[2] cho biết mỗi tiến trình có muốn vào đoạn nguy hiểm hay không; turn cho biết đến lượt ai khi cả hai cùng muốn vào. Cơ chế này thỏa mãn loại trừ tương hỗ, tiến triển và chờ đợi có giới hạn, nhưng dùng chờ đợi tích cực.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-035",
+    "section": "3 điểm",
+    "topic": "Phát hiện bế tắc",
+    "question": "Với mỗi loại tài nguyên chỉ có một экземпляр, đồ thị chờ đợi có chu trình cho biết điều gì?",
+    "options": [
+      "Có bế tắc",
+      "Không có tiến trình nào đang chờ",
+      "Hệ thống không cần tài nguyên",
+      "CPU bị lỗi"
+    ],
+    "answer": 0,
+    "explanation": "Từ đồ thị cấp phát tài nguyên, bỏ các nút tài nguyên và nối các quan hệ chờ qua chúng để tạo đồ thị chờ đợi. Khi mỗi loại tài nguyên chỉ có một tài nguyên, chu trình trong đồ thị chờ đợi là dấu hiệu bế tắc.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-036",
+    "section": "3 điểm",
+    "topic": "Phân chương động",
+    "question": "Có các vùng trống 3 MB, 8 MB, 7 MB, 10 MB và yêu cầu cấp 6 MB. Best fit chọn vùng nào?",
+    "options": [
+      "8 MB",
+      "7 MB",
+      "10 MB",
+      "3 MB"
+    ],
+    "answer": 1,
+    "explanation": "Best fit chọn vùng nhỏ nhất nhưng vẫn đủ lớn cho yêu cầu. Trong các vùng 3, 8, 7, 10 MB, vùng 3 MB không đủ; vùng 7 MB là vùng nhỏ nhất đủ cấp 6 MB, nên được chọn.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-037",
+    "section": "3 điểm",
+    "topic": "Phân trang & phân đoạn",
+    "question": "Khác biệt bản chất giữa phân đoạn và phân trang là gì?",
+    "options": [
+      "Phân đoạn chia theo cấu trúc logic, phân trang chia thành các trang kích thước cố định",
+      "Phân đoạn luôn có kích thước bằng nhau",
+      "Phân trang chia theo hàm và dữ liệu",
+      "Hai kỹ thuật giống hệt nhau"
+    ],
+    "answer": 0,
+    "explanation": "Phân đoạn phản ánh cấu trúc logic của chương trình (mã, dữ liệu, ngăn xếp), các đoạn có kích thước khác nhau. Phân trang chia không gian thành các trang kích thước cố định, không quan tâm ý nghĩa logic. Phân đoạn không phân mảnh trong nhưng có phân mảnh ngoài; phân trang có thể có phân mảnh trong và giảm phân mảnh ngoài.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-038",
+    "section": "3 điểm",
+    "topic": "Nạp trang theo nhu cầu",
+    "question": "Trong demand paging, bit P trong khoản mục bảng trang biểu thị gì?",
+    "options": [
+      "P=1 nghĩa là trang chưa có trong bộ nhớ",
+      "P=1 nghĩa là trang đã có trong bộ nhớ; P=0 có thể gây lỗi trang",
+      "P lưu mức ưu tiên tiến trình",
+      "P cho biết trang đã bị xóa"
+    ],
+    "answer": 1,
+    "explanation": "Theo tài liệu, bit P đánh dấu sự hiện diện: P=1 trang đã ở trong bộ nhớ; P=0 trang chưa được nạp và truy cập có thể gây lỗi trang. HĐH tìm khung, đọc trang vào, cập nhật bảng trang rồi khôi phục trạng thái và thực hiện lại lệnh bị ngắt.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-039",
+    "section": "3 điểm",
+    "topic": "Cấp phát file",
+    "question": "Điểm khác nhau quan trọng giữa danh sách kết nối và I-node là gì?",
+    "options": [
+      "Danh sách kết nối lưu con trỏ trong từng khối dữ liệu; I-node tập trung con trỏ trong khối chỉ mục",
+      "I-node không dùng con trỏ",
+      "Danh sách kết nối luôn truy cập trực tiếp nhanh hơn",
+      "Cả hai đều lưu con trỏ trong tên file"
+    ],
+    "answer": 0,
+    "explanation": "Danh sách kết nối đặt con trỏ tới khối kế tiếp trong từng khối dữ liệu, nên muốn đến khối k thường phải đi từ đầu. I-node tập trung các con trỏ trong khối chỉ mục, cho phép truy cập trực tiếp thuận lợi hơn. Cả hai đều dùng con trỏ để quản lý các khối của file.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-040",
+    "section": "4 điểm",
+    "topic": "Điều độ CPU",
+    "question": "SPF chọn tiến trình nào để cấp CPU?",
+    "options": [
+      "Tiến trình có chu kỳ CPU tiếp theo ngắn nhất",
+      "Tiến trình đến trước bất kể thời gian",
+      "Tiến trình có thời gian còn lại dài nhất",
+      "Tiến trình có PID nhỏ nhất"
+    ],
+    "answer": 0,
+    "explanation": "SPF (Shortest Process First) chọn tiến trình có chu kỳ CPU tiếp theo ngắn nhất trong hàng đợi. Nếu bằng nhau thì chọn tiến trình đứng trước. Thời gian chờ trung bình thường thấp hơn FCFS, nhưng khó triển khai vì cần biết hoặc dự đoán độ dài chu kỳ CPU.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-041",
+    "section": "4 điểm",
+    "topic": "Điều độ CPU",
+    "question": "SRTF khác SPF ở điểm nào?",
+    "options": [
+      "SRTF không bao giờ thu hồi CPU",
+      "SRTF là SPF có phân phối lại: tiến trình mới ngắn hơn thời gian còn lại có thể lấy CPU",
+      "SRTF chỉ dùng cho hệ thống file",
+      "SRTF chọn tiến trình có độ ưu tiên thấp"
+    ],
+    "answer": 1,
+    "explanation": "SRTF (Shortest Remaining Time First) là phiên bản có phân phối lại của SPF. Khi tiến trình mới đến, HĐH so sánh thời gian chạy còn lại của tiến trình đang chạy với thời gian của tiến trình mới; nếu tiến trình mới ngắn hơn, CPU được thu hồi và cấp cho tiến trình mới.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-042",
+    "section": "4 điểm",
+    "topic": "Đồng bộ hóa",
+    "question": "Trong semaphore dùng cho loại trừ tương hỗ, trình tự đúng thường là gì?",
+    "options": [
+      "signal(lock) trước khi vào; wait(lock) sau khi ra",
+      "wait(mutex) trước đoạn nguy hiểm; signal(mutex) sau khi ra",
+      "Không cần thao tác nào",
+      "wait và signal chỉ dùng cho file"
+    ],
+    "answer": 1,
+    "explanation": "Semaphore mutex bảo vệ đoạn nguy hiểm. Tiến trình gọi wait trước khi vào để lấy quyền sử dụng tài nguyên; sau khi hoàn thành, gọi signal để giải phóng. Nếu khởi tạo semaphore bằng 1 thì chỉ một tiến trình được vào vùng được bảo vệ tại một thời điểm.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-043",
+    "section": "4 điểm",
+    "topic": "Đồng bộ hóa",
+    "question": "Trong bài toán người sản xuất – người tiêu dùng với bộ đệm tối đa N sản phẩm, semaphore empty thường biểu thị gì?",
+    "options": [
+      "Số ô trống còn lại trong bộ đệm",
+      "Số CPU đang rảnh",
+      "Số file đang mở",
+      "Số tiến trình đã kết thúc"
+    ],
+    "answer": 0,
+    "explanation": "Mô hình bounded buffer thường dùng empty đếm số ô trống và full đếm số ô đã có sản phẩm; mutex bảo vệ thao tác truy cập bộ đệm. Producer phải chờ khi không còn ô trống; consumer phải chờ khi không có sản phẩm. Cách tổ chức này tránh ghi đè hoặc lấy dữ liệu khi bộ đệm rỗng.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-044",
+    "section": "4 điểm",
+    "topic": "Phân trang",
+    "question": "Địa chỉ logic trong phân trang thường được tách thành những thành phần nào?",
+    "options": [
+      "Số đoạn và độ dịch",
+      "Số trang và độ dịch trong trang",
+      "Địa chỉ cơ sở và giới hạn",
+      "Số khối và số file"
+    ],
+    "answer": 1,
+    "explanation": "Địa chỉ logic phân trang gồm số trang và độ dịch trong trang. Số trang dùng tra bảng trang để tìm khung vật lý tương ứng; độ dịch được giữ nguyên để xác định vị trí bên trong khung. Địa chỉ vật lý được tạo từ số khung kết hợp độ dịch.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-045",
+    "section": "4 điểm",
+    "topic": "Thuật toán thay trang",
+    "question": "LRU chọn trang nào để thay thế?",
+    "options": [
+      "Trang được sử dụng lâu nhất trong quá khứ gần đây",
+      "Trang sẽ dùng xa nhất trong tương lai",
+      "Trang vừa nạp vào bộ nhớ",
+      "Trang có địa chỉ vật lý nhỏ nhất"
+    ],
+    "answer": 0,
+    "explanation": "LRU (Least Recently Used) thay trang lâu nhất chưa được sử dụng trong quá khứ gần đây. Khác OPT, LRU không cần biết tương lai mà dựa vào lịch sử truy cập. Ý tưởng là trang vừa được dùng gần đây có khả năng tiếp tục được dùng.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-046",
+    "section": "4 điểm",
+    "topic": "Thuật toán thay trang",
+    "question": "Thuật toán đồng hồ cải tiến FIFO bằng cách nào?",
+    "options": [
+      "Chọn ngẫu nhiên trang",
+      "Dùng bit tham chiếu để tránh thay ngay trang mới được sử dụng",
+      "Luôn thay trang cuối cùng",
+      "Không cần theo dõi trang"
+    ],
+    "answer": 1,
+    "explanation": "Thuật toán đồng hồ duyệt các khung theo vòng tròn và sử dụng bit tham chiếu để nhận biết trang gần đây có được dùng hay không. Nhờ đó nó tránh thay ngay trang vừa được truy cập, cải thiện lựa chọn so với FIFO thuần túy.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-047",
+    "section": "4 điểm",
+    "topic": "Buddy system",
+    "question": "Đặc điểm cấp phát bộ nhớ của Buddy system là gì?",
+    "options": [
+      "Chia vùng nhớ thành các khối kích thước lũy thừa của 2 và có thể ghép hai buddy khi cùng trống",
+      "Mọi tiến trình chỉ được cấp đúng 1 KB",
+      "Cấp phát theo danh sách liên kết file",
+      "Không thể ghép vùng trống"
+    ],
+    "answer": 0,
+    "explanation": "Buddy system chia bộ nhớ thành các khối có kích thước là lũy thừa của 2. Khi yêu cầu nhỏ hơn khối hiện có, khối có thể tiếp tục chia đôi; khi hai khối buddy cùng được giải phóng, chúng có thể ghép lại thành khối lớn. Cơ chế này hỗ trợ tìm và kết hợp vùng trống.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-048",
+    "section": "4 điểm",
+    "topic": "FAT & hệ thống file",
+    "question": "Trong FAT, nếu thư mục cho biết file bắt đầu ở cluster 6, FAT[6]=3 và FAT[3]=9, FAT[9]=-1 thì chuỗi cluster của file là gì?",
+    "options": [
+      "6 → 9 → 3",
+      "6 → 3 → 9 → kết thúc",
+      "3 → 6 → 9",
+      "9 → 3 → 6"
+    ],
+    "answer": 1,
+    "explanation": "Mỗi ô FAT chứa con trỏ tới cluster kế tiếp. Bắt đầu ở cluster 6, đọc FAT[6] được 3; tiếp tục FAT[3] được 9; FAT[9]=-1 báo kết thúc file. Vì vậy chuỗi là 6 → 3 → 9.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  },
+  {
+    "id": "HDH-049",
+    "section": "4 điểm",
+    "topic": "FAT16",
+    "question": "Theo tài liệu, mỗi khoản mục thư mục gốc FAT16 có kích thước bao nhiêu byte?",
+    "options": [
+      "16 byte",
+      "24 byte",
+      "32 byte",
+      "64 byte"
+    ],
+    "answer": 2,
+    "explanation": "Tài liệu bổ sung cấu trúc DirEntry và nhấn mạnh mỗi khoản mục thư mục FAT16 có kích thước 32 byte. Khi đọc ROOT, kích thước vùng ROOT được tính từ Root_size × 32 byte; sau đó quy đổi sang số sector theo bytes_per_sector.",
+    "source": "Tóm tắt ngân hàng câu hỏi Hệ điều hành.docx"
+  }
+]
